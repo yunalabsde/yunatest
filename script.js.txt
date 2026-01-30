@@ -1,0 +1,65 @@
+// ====== YUNA Coming Soon interactions ======
+(function () {
+  // Year
+  const y = document.getElementById("year");
+  if (y) y.textContent = String(new Date().getFullYear());
+
+  // Reveal on load
+  const reveals = document.querySelectorAll(".reveal");
+  window.addEventListener("load", () => {
+    // small stagger if no --d set
+    let i = 0;
+    reveals.forEach((el) => {
+      const hasDelay = getComputedStyle(el).getPropertyValue("--d").trim();
+      if (!hasDelay) el.style.setProperty("--d", `${i * 60}ms`);
+      i += 1;
+      requestAnimationFrame(() => el.classList.add("is-in"));
+    });
+  });
+
+  // Subtle parallax on hero image (pointer move)
+  const wrap = document.getElementById("parallax");
+  if (!wrap) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced) return;
+
+  let raf = null;
+  let targetX = 0, targetY = 0;
+  let currentX = 0, currentY = 0;
+
+  function animate() {
+    raf = null;
+    // ease
+    currentX += (targetX - currentX) * 0.08;
+    currentY += (targetY - currentY) * 0.08;
+    wrap.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+    // keep animating while moving
+    if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+      raf = requestAnimationFrame(animate);
+    }
+  }
+
+  function onMove(e) {
+    const rect = wrap.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    const dx = (e.clientX - cx) / rect.width;  // -0.5..0.5 approx
+    const dy = (e.clientY - cy) / rect.height;
+
+    // super subtle (max ~6px)
+    targetX = dx * 8;
+    targetY = dy * 8;
+
+    if (!raf) raf = requestAnimationFrame(animate);
+  }
+
+  function onLeave() {
+    targetX = 0; targetY = 0;
+    if (!raf) raf = requestAnimationFrame(animate);
+  }
+
+  window.addEventListener("pointermove", onMove, { passive: true });
+  wrap.addEventListener("pointerleave", onLeave);
+})();

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#7B0D0D" />
+  <meta name="description" content="Yuna Labs — Coming Soon. Your daily glow ritual." />
+
+  <title>Yuna Labs — Coming Soon</title>
+
+  <link rel="preload" href="assets/yuna-logo.png" as="image" />
+  <link rel="preload" href="assets/yuna-model.jpg" as="image" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Subtle grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Soft glow behind logo / hero -->
+  <div class="ambient" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="card" aria-label="Yuna Labs coming soon">
+      <!-- Top brand -->
+      <header class="brand reveal">
+        <img
+          class="logo"
+          src="assets/yuna-logo.png"
+          alt="Yuna Labs"
+          width="520"
+          height="220"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="kicker" aria-label="Coming soon">COMING SOON</div>
+      </header>
+
+      <!-- Content -->
+      <div class="grid">
+        <div class="copy reveal" style="--d: 90ms;">
+          <h1 class="headline">Your daily glow ritual.</h1>
+          <p class="subline">
+            Functional sachets designed for your everyday routine.
+          </p>
+
+          <div class="cta">
+            <a class="button" href="mailto:hello@yuna-labs.de" aria-label="Contact Yuna Labs">
+              Contact us
+            </a>
+          </div>
+        </div>
+
+        <figure class="visual reveal" style="--d: 140ms;">
+          <div class="imageWrap" id="parallax">
+            <img
+              class="heroImage"
+              src="assets/yuna-model.jpg"
+              alt="A woman holding a YUNA sachet"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </figure>
+      </div>
+
+      <footer class="footer reveal" style="--d: 180ms;">
+        <span class="small">© <span id="year"></span> Yuna Labs</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
